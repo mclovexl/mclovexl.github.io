@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="wishes.css?v=pinch20261102">
   <link rel="stylesheet" href="together.css?v=datesmessages20261103b">
   <link rel="stylesheet" href="mailbox.css?v=mailbox20261108">
+  <link rel="stylesheet" href="twilight.css?v=1">
   <script src="config.js" defer></script>
   <script src="shared-data.js" defer></script>
   <script src="time.js?v=hundred20261027" defer></script>
@@ -24,7 +25,7 @@
   <script src="wishes.js?v=pinch20261102" defer></script>
   <script src="together.js?v=datesmessages20261103b" defer></script>
   <script src="mailbox.js?v=mailbox20261108" defer></script>
-  <script src="app.js?v=mailbox20261108" defer></script>
+  <script src="app.js?v=twilight1" defer></script>
   <script src="privileges.js?v=historydelete20261029" defer></script>
 </head>
 <body>
@@ -84,9 +85,9 @@
   <script src="welcome.js?v=birthdaylunar20261110"></script>
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="你就是我的宇宙，回到首页"><span class="brand-symbol">✳</span><span>你就是我的宇宙<small>OUR LITTLE UNIVERSE</small></span></a>
+    <a class="brand" href="#home" aria-label="你就是我的宇宙，回到首页"><svg class="brand-symbol" viewBox="0 0 52 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M26 41C17 34 7 27 7 18 7 7 21 5 26 15 31 5 45 7 45 18 45 27 35 34 26 41Z"/><path d="M9 23C-13 41 18 33 32 26S56 7 40 12"/><path fill="currentColor" stroke="none" d="M36 0Q37 6 42 6 37 7 36 12 35 7 30 6 35 5 36 0M11 33Q12 38 17 39 12 40 11 45 10 40 5 39 10 38 11 33"/></svg><span>你就是我的宇宙<small>OUR LITTLE UNIVERSE</small></span></a>
     <nav class="main-nav" aria-label="主导航">
-      <a href="#home" class="active">我们的宇宙</a><a href="#memories">心动瞬间</a><a href="#story">故事轨迹</a><a href="#priority">小兰特权</a><a href="#play">玩在一起</a>
+      <a href="#home" class="active">我们的宇宙</a><a href="#memories">心动瞬间</a><a href="#story">故事轨迹</a><a href="#priority">小兰特权</a><a href="#play">玩在一起</a><a href="#wishes">愿望星球</a><a href="#letter">往返信箱</a>
     </nav>
     <div class="header-actions"><button class="cloud-account" id="cloud-account" type="button" hidden>登录相册</button><button class="icon-button music-button" id="music-toggle" type="button" aria-label="打开音乐播放器" title="我们的音乐" aria-expanded="false" aria-controls="music-panel"><span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button><button class="icon-button mobile-menu" type="button" id="menu-toggle" aria-label="展开导航" aria-expanded="false">☰</button></div>
     <aside class="music-panel" id="music-panel" aria-label="我们的音乐" hidden>
@@ -99,14 +100,24 @@
   <audio id="background-music" src="assets/moon-and-stars.mp3" preload="none" loop aria-hidden="true"></audio>
   <main id="main">
     <section class="hero has-music-note" id="home" aria-labelledby="hero-title">
-      <div class="hero-art" aria-hidden="true"></div><canvas id="starfield" aria-hidden="true"></canvas><div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-art" aria-hidden="true"></div>
+      <picture class="twilight-scene">
+        <source media="(max-width: 740px) and (min-aspect-ratio: 11/20)" srcset="assets/twilight-us-compact.png">
+        <source media="(max-width: 740px)" srcset="assets/twilight-us-mobile.png">
+        <img src="assets/twilight-us.png" fetchpriority="high" alt="蓝调时刻，管家和小兰靠在一起，身后是湖光和初亮的灯火">
+      </picture>
+      <canvas id="starfield" aria-hidden="true"></canvas><div class="hero-vignette" aria-hidden="true"></div>
+      <div class="petals" aria-hidden="true"></div>
       <div class="hero-content wrap">
-        <div class="hero-copy"><p class="eyebrow hero-eyebrow"><span class="tiny-star">✦</span> A UNIVERSE MADE JUST FOR YOU</p>
-          <h1 id="hero-title">宇宙很大，<br>但我想围着<span>你</span>转<svg class="title-swish" viewBox="0 0 180 16" aria-hidden="true"><path d="M3 11 Q85 -2 173 6 M60 14 Q116 3 178 11"/></svg></h1>
-          <p class="hero-description">致 <span>小兰</span>：<br>漫天星河是背景，而你是我的全部偏爱。</p>
-          <div class="music-dedication" id="music-dedication"><span class="dedication-star" aria-hidden="true">✦</span><div><small>OUR LOVE, THROUGH EVERY SEASON</small><p>我们的爱经历了风雨也很坚定</p></div><span class="dedication-heart" aria-hidden="true">♡</span></div>
-          <div class="couple"><div class="couple-avatars"><span data-me-initial>赵</span><span data-her-initial>黄</span></div><span><b data-me>赵管家</b><i>♡</i><b data-her>黄少爷</b><small>SINCE <span data-start>2026.06.24</span></small></span></div>
-          <div class="hero-buttons"><a class="button button-pink" href="#memories">开启我们的故事 <span>↗</span></a><button class="hero-wish" id="hero-wish" type="button"><span>✧</span> 向宇宙许个愿</button></div>
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow"><span class="tiny-star" aria-hidden="true">✦</span> 致 小兰 <i></i> <span lang="en">FOR MY XIAOLAN</span></p>
+          <h1 id="hero-title">宇宙很大，<br>但我想围着<span>你</span>转<svg class="title-swish" viewBox="0 0 180 30" aria-hidden="true"><path pathLength="1" d="M3 22Q52 5 125 12C145 14 151 21 155 24C155 13 148 5 143 10C136 17 151 24 155 24C169 19 182 3 170 3Q163 3 155 19M24 26Q79 14 111 18"/></svg></h1>
+          <p class="hero-description">漫天星河是背景，而你是我的全部偏爱。</p>
+          <div class="hero-buttons">
+            <a class="button button-pink" href="#story">开启我们的故事 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+            <button class="hero-wish" id="hero-wish" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 3 1.7 4.2 4.5 1-3.4 3 .4 4.6-3.9-2.4-4.3 1.8 1.2-4.5-3-3.5 4.6-.2zM7 12l-4 4m6-1-6 6m9-4-3 3"/></svg>向宇宙许个愿</button>
+          </div>
+          <div class="couple"><b data-me>赵管家</b><i>♡</i><b data-her>黄少爷</b><small>SINCE <span data-start>2026.06.24</span></small></div>
         </div>
         <div class="orbital-navigation" aria-label="探索我们的宇宙">
           <div class="orbit-line orbit-one" aria-hidden="true"><span class="hero-orbit-particle"></span></div><div class="orbit-line orbit-two" aria-hidden="true"><span class="hero-orbit-particle"></span></div>
@@ -116,7 +127,11 @@
           <span class="orbit-caption">ALL MY STARS ORBIT YOU</span>
         </div>
       </div>
-      <div class="hero-bottom wrap"><a href="#time"><span class="scroll-line"></span>向下，收集更多心动</a><span>在亿万种可能里，<em>我选择你</em> <span class="tiny-star">✦</span></span></div>
+      <div class="hero-bottom wrap">
+        <button class="music-dedication" id="music-dedication" type="button" aria-label="播放《月亮星星眨眼睛》"><span class="record" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z"/></svg></span><span><small id="record-title">月亮星星眨眼睛</small><span class="record-note">我们的爱经历了风雨也很坚定</span></span></button>
+        <a class="down-link" href="#time" aria-label="向下，收集更多心动"><span>SCROLL</span><svg viewBox="0 0 30 16" aria-hidden="true"><path d="m4 3 11 8L26 3"/></svg></a>
+        <div class="landscapes" role="group" aria-label="切换首页风景"><button type="button" data-scene="blue" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11ZM17 3v5m-2.5-2.5h5"/></svg>蓝调时刻</button><button type="button" data-scene="space" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="12" ry="2.8" transform="rotate(-30 12 12)"/></svg>星河宇宙</button></div>
+      </div>
     </section>
 
     <section class="time-section" id="time" aria-labelledby="time-title"><div class="wrap time-layout">
@@ -127,7 +142,7 @@
 
     <section class="memories-section section-light" id="memories" aria-labelledby="memories-title"><div class="wrap">
       <div class="section-top"><div><p class="eyebrow"><span>01</span> THE LITTLE THINGS</p><h2 id="memories-title">把心动，<em>留在这一帧。</em><span class="hand-star">✷</span></h2></div><div class="section-aside"><p>照片有边框，<br>我们的小美好没有。</p><button class="text-link" id="add-photo" type="button">放进我们的照片 <span>＋</span></button></div></div>
-      <div class="photo-toolbar"><div class="filter-tabs" role="group" aria-label="筛选照片"><button type="button" class="selected" data-filter="all" aria-pressed="true">全部瞬间 <span id="photo-count">06</span></button><button type="button" data-filter="日常可爱" aria-pressed="false">日常可爱</button><button type="button" data-filter="一起出发" aria-pressed="false">一起出发</button><button type="button" data-filter="心动限定" aria-pressed="false">心动限定</button></div><span class="photo-hint">↗ 点击照片，放大心动</span></div>
+      <div class="photo-toolbar"><div class="filter-tabs" role="group" aria-label="筛选照片"><button type="button" class="selected" data-filter="all" aria-pressed="true">全部瞬间 <span id="photo-count">06</span></button><button type="button" data-filter="日常可爱" aria-pressed="false">日常可爱</button><button type="button" data-filter="一起出发" aria-pressed="false">一起出发</button><button type="button" data-filter="心动限定" aria-pressed="false">心动限定</button></div><button class="random-memory" type="button" id="random-memory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c7 0 7 12 14 12h2m-3-3 3 3-3 3M3 18h2c2 0 3-1 4.5-3M14 9c1-2 3-3 5-3h2m-3-3 3 3-3 3"/></svg>随机回忆</button></div>
       <div class="cloud-status" id="cloud-status" hidden><span id="cloud-status-text" role="status">登录后，打开我们共同的相册。</span><div class="album-tools"><button type="button" id="open-trash" hidden>回收站 ♧</button><button type="button" id="sync-album">刷新相册 ↻</button></div></div><div class="photo-grid" id="photo-grid" role="group" aria-label="照片墙" tabindex="-1"></div><nav class="photo-pagination" id="photo-pagination" aria-label="照片分页" hidden><button type="button" id="photo-page-prev">← 上一页</button><div class="photo-page-info" role="status" aria-live="polite" aria-atomic="true"><span id="photo-page-status"></span><small id="photo-page-meta"></small></div><button type="button" id="photo-page-next">下一页 →</button><label class="photo-page-jump" for="photo-page-select">跳至<select id="photo-page-select" aria-label="选择相册页码"></select></label></nav><p class="demo-note" id="demo-note">✧ 这些风景是等待我们的浪漫灵感。放入真实合照，就变成专属于我们的相册。</p>
     </div></section>
 
@@ -182,7 +197,7 @@
 
     <section class="letter-section" id="letter" aria-labelledby="letter-title"><div class="letter-decoration" aria-hidden="true">♡</div><div class="wrap letter-wrap mailbox-wrap"><p class="eyebrow">A LITTLE LETTER, A LOT OF LOVE</p><h2 id="letter-title">我们的<br><em>每一封信件</em></h2><p class="letter-lead">这些信件构成了我们的故事~</p><div class="mailbox-toolbar"><div><h3>我们的往返信箱</h3><small id="mail-count">每一句想念，都有一封信安放</small></div><button class="button button-pink" id="write-letter" type="button">写一封新信 <span>＋</span></button></div><div class="mail-grid" id="mail-grid" role="group" aria-label="我们的信封收藏"></div><div class="mailbox-sync"><p id="mail-status" role="status"></p><button id="mail-refresh" type="button" hidden>刷新信箱 ↻</button></div><nav class="mail-pagination" id="mail-pagination" aria-label="信件分页" hidden><button id="mail-prev" type="button">← 上一页</button><span id="mail-page-info" role="status"></span><button id="mail-next" type="button">下一页 →</button></nav><p class="forever-promise">我们的故事永远在继续......</p><span class="forever-label">YOU ARE MY ALWAYS & FOREVER.</span></div></section>
   </main>
-  <footer class="site-footer wrap"><a class="brand" href="#home"><span class="brand-symbol">✳</span><span>你就是我的宇宙<small>OUR LITTLE UNIVERSE</small></span></a><p>由 <span data-me>赵管家</span> 为 <span data-her>黄少爷</span>，用偏爱建造。<br><span>始于 <span data-start>2026.06.24</span> · 未完待续</span></p></footer>
+  <footer class="site-footer wrap"><a class="brand" href="#home"><span class="brand-symbol">✳</span><span>你就是我的宇宙<small>OUR LITTLE UNIVERSE</small></span></a><p>由 <span data-me>赵管家</span> 为 <span data-her>黄少爷</span>，用偏爱建造<br><span>始于 <span data-start>2026.06.24</span> · 未完待续</span></p><a href="#home" class="back-home" aria-label="回到首页">↑</a></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div><div id="celebration" aria-hidden="true"></div>
 
   <dialog id="account-dialog" class="form-dialog small-dialog"><div class="account-panel"><div class="dialog-heading"><div><p class="eyebrow">OUR PRIVATE LITTLE ALBUM</p><h2 id="account-title">登录我们的相册</h2></div><button type="button" class="close-dialog" aria-label="关闭相册登录" data-close>×</button></div><p class="form-note" id="account-description">登录后，我们可以同步查看照片、故事、愿望和情书。</p><form id="account-login-form"><label>相册登录邮箱或手机号<input name="email" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false"></label><p class="form-note">手机号使用原来的相册密码登录。</p><label>相册密码<input name="password" type="password" required autocomplete="current-password" maxlength="128"></label><button class="button button-pink form-submit" type="submit">进入我们的相册 <span>♡</span></button></form><form id="account-enroll-form" hidden><label>开通的邮箱<input name="email" type="email" readonly autocomplete="username"></label><label>设置相册密码（至少 12 个字符）<input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label><label>再输入一次密码<input name="confirmPassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password"></label><button class="button button-pink form-submit" type="submit">开通并进入相册 <span>✧</span></button></form><div id="account-member-panel" hidden><p id="account-member-email"></p><p class="form-note">照片、故事、愿望和情书由云端保存。此处退出只会退出当前设备。</p><button class="button button-outline form-submit" id="account-logout" type="button">退出当前设备</button></div><p class="account-feedback" id="account-feedback" role="status"></p></div></dialog>

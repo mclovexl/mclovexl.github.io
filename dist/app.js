@@ -176,6 +176,7 @@
     currentPhotoPage = Math.min(pageCount, Math.max(1, currentPhotoPage));
     const offset = (currentPhotoPage - 1) * photosPerPage;
     const visiblePhotos = filteredPhotos.slice(offset, offset + photosPerPage);
+    $('#random-memory').disabled = !filteredPhotos.length;
     const grid = $('#photo-grid');
     grid.replaceChildren();
     $('#photo-count').textContent = String(photos.length).padStart(2, '0');
@@ -255,6 +256,12 @@
   function shiftPhoto(step) { if (!filteredPhotos.length) return; lightboxIndex = (lightboxIndex + step + filteredPhotos.length) % filteredPhotos.length; renderLightbox(); }
   $('#photo-prev').addEventListener('click', () => shiftPhoto(-1));
   $('#photo-next').addEventListener('click', () => shiftPhoto(1));
+  $('#random-memory').addEventListener('click', () => {
+    if (!filteredPhotos.length) return;
+    lightboxIndex = Math.floor(Math.random() * filteredPhotos.length);
+    renderLightbox();
+    openDialog('#lightbox');
+  });
   $('#lightbox').addEventListener('keydown', event => { if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') { event.preventDefault(); shiftPhoto(event.key === 'ArrowLeft' ? -1 : 1); } });
   let touchStart;
   $('#lightbox-image').addEventListener('touchstart', e => { touchStart = e.touches[0].clientX; }, { passive: true });
@@ -899,6 +906,27 @@
   const mailbox=window.UniverseMailbox.create({cloud,onLogin:showAccount,notify:toast,celebrate,
     getOriginal:()=>({body:settings.letter,ready:memoriesReady,sender:settings.me})});
   let centralClicks = 0;
+  const hero = $('#home');
+  const sceneButtons = $$('[data-scene]');
+  function showLandscape(scene) {
+    hero.classList.toggle('space-view', scene === 'space');
+    sceneButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scene === scene)));
+  }
+  showLandscape(safeRead('landscape', 'blue'));
+  sceneButtons.forEach(button => button.addEventListener('click', () => {
+    showLandscape(button.dataset.scene);
+    try { save('landscape', button.dataset.scene); } catch { /* Session-only choice. */ }
+  }));
+  if (!reducedMotion) {
+    for (let index = 0; index < 15; index++) {
+      const petal = node('i');
+      petal.style.setProperty('--start', (index * 31 % 123) + '%');
+      petal.style.setProperty('--speed', (13 + index % 7 * 1.6) + 's');
+      petal.style.setProperty('--phase', -(index * 7.24 % 19) + 's');
+      petal.style.setProperty('--size', (5 + index % 4 * 2) + 'px');
+      $('.petals').append(petal);
+    }
+  }
   $('#center-star').addEventListener('click', () => {
     centralClicks++;
     const message = centralClicks % 5 === 0 ? `小兰，${settings.promise}。♡` : ['确认过了，你就是我的宇宙中心。✦', '全宇宙的偏爱，正在向你靠近。♡', '管家的引力，只对小兰生效。'][centralClicks % 3];
@@ -910,7 +938,20 @@
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) if (entry.isIntersecting) $$('.main-nav a').forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
   }, { rootMargin: '-10% 0px -60% 0px' });
-  ['home', 'memories', 'story', 'priority', 'play'].forEach(id => observer.observe(document.getElementById(id)));
+  ['home', 'memories', 'story', 'priority', 'play', 'wishes', 'letter'].forEach(id => observer.observe(document.getElementById(id)));
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.main-nav, #menu-toggle')) {
+      $('.main-nav').classList.remove('open');
+      $('#menu-toggle').setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && $('.main-nav').classList.contains('open')) {
+      $('.main-nav').classList.remove('open');
+      $('#menu-toggle').setAttribute('aria-expanded', 'false');
+      $('#menu-toggle').focus();
+    }
+  });
 
   const backgroundMusic = $('#background-music');
   const musicButton = $('#music-toggle');
@@ -936,6 +977,8 @@
     $$('[data-music-track]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.musicTrack === currentMusic)));
     const showDedication = playing && currentMusic === 'moon';
     $('#music-dedication').classList.toggle('is-playing', showDedication);
+    $('#music-dedication').setAttribute('aria-label', showDedication ? '暂停《月亮星星眨眼睛》' : '播放《月亮星星眨眼睛》');
+    $('#music-dedication .record path').setAttribute('d', showDedication ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M7 4 20 12 7 20Z');
   }
   function pauseMusic() { musicRequest++; backgroundMusic.pause(); renderMusicState(); }
   async function playMusic() {
@@ -956,6 +999,10 @@
   $('#music-close').addEventListener('click', () => { closeMusicPanel(); musicButton.focus(); });
   musicPlay.addEventListener('click', () => {
     if (!backgroundMusic.paused) pauseMusic(); else playMusic();
+  });
+  $('#music-dedication').addEventListener('click', () => {
+    if (currentMusic === 'moon') musicPlay.click();
+    else $('[data-music-track="moon"]').click();
   });
   $$('[data-music-track]').forEach(button => button.addEventListener('click', () => {
     const next = button.dataset.musicTrack;
