@@ -9,7 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2310131c'/%3E%3Cpath d='M32 47 15 30C3 15 26 7 32 23 38 7 61 15 49 30Z' fill='%23efb6a9'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=prioritycopy20261029">
   <link rel="stylesheet" href="album.css?v=pagejump20261029">
-  <link rel="stylesheet" href="welcome.css?v=birthdaylunar20261110">
+  <link rel="stylesheet" href="welcome.css?v=snowflake27">
   <link rel="stylesheet" href="privileges.css?v=historydelete20261029">
   <link rel="stylesheet" href="music.css?v=oursong20261030">
   <link rel="stylesheet" href="wishes.css?v=pinch20261102">
@@ -33,6 +33,24 @@
     <div class="welcome-stars" aria-hidden="true"></div>
     <div class="welcome-halo welcome-halo-one" aria-hidden="true"></div><div class="welcome-halo welcome-halo-two" aria-hidden="true"></div>
     <button class="welcome-skip" id="welcome-skip" type="button" autofocus>跳过动画 <span aria-hidden="true">↗</span></button>
+    <div class="ny-scene" hidden>
+      <div class="ny-landscape" aria-hidden="true"></div>
+      <canvas class="ny-sky" aria-hidden="true"></canvas>
+      <div class="ny-letter">
+        <p class="ny-date"><span class="ny-day"></span><span class="ny-occasion">我们的元旦</span></p>
+        <div class="ny-year">
+          <span class="ny-digits"></span>
+          <svg class="ny-orbit" viewBox="0 0 360 126" fill="none" aria-hidden="true">
+            <path pathLength="1" d="M83 63C-72 144 84 137 224 96S399 -3 293 23"/>
+            <path pathLength="1" d="M234 93C222 84 212 72 218 68C224 64 231 75 232 78C236 58 251 58 248 71C246 79 239 86 234 93Z"/>
+          </svg>
+        </div>
+        <h2 id="ny-title">小兰，<em>新年快乐</em></h2>
+        <p class="ny-promise">以后的每次跨年，我都想牵着你的手</p>
+        <div class="ny-sign"><span>管家</span><svg viewBox="0 0 32 26" aria-hidden="true"><path d="M16 24C12 20 2 15 2 8.5C2 1 11 -1 16 7C21 -1 30 1 30 8.5C30 15 20 20 16 24Z"/></svg><span>小兰</span></div>
+      </div>
+      <button id="ny-enter" type="button">一起走进 <span></span><svg viewBox="0 0 28 18" aria-hidden="true"><path d="M1 9h25M18 2l8 7-8 7"/></svg></button>
+    </div>
     <div class="welcome-content">
       <div class="welcome-emblem" aria-hidden="true">
         <svg viewBox="0 0 500 340" fill="none">
@@ -82,7 +100,7 @@
     </div>
     <div class="birthday-date" hidden><span aria-hidden="true"></span> 十月初四 <span aria-hidden="true"></span></div>
   </dialog>
-  <script src="welcome.js?v=birthdaylunar20261110"></script>
+  <script src="welcome.js?v=newyear27"></script>
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="你就是我的宇宙，回到首页"><svg class="brand-symbol" viewBox="0 0 52 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M26 41C17 34 7 27 7 18 7 7 21 5 26 15 31 5 45 7 45 18 45 27 35 34 26 41Z"/><path d="M9 23C-13 41 18 33 32 26S56 7 40 12"/><path fill="currentColor" stroke="none" d="M36 0Q37 6 42 6 37 7 36 12 35 7 30 6 35 5 36 0M11 33Q12 38 17 39 12 40 11 45 10 40 5 39 10 38 11 33"/></svg><span>你就是我的宇宙<small>OUR LITTLE UNIVERSE</small></span></a>
